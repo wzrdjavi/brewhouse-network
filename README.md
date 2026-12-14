@@ -1,6 +1,8 @@
 # BrewHouse Coffee Co. | Store 01
 **Cisco Packet Tracer · Branch networking lab · Design ready, simulation pending**
 
+**[Start here · 11 hands-on lessons](ROADMAP.md)** — Make your first GitHub change, build the café in Packet Tracer, and document a guest Wi-Fi outage. Begin with lesson 1 before opening the answer keys.
+
 Can a customer browse the menu without reaching the cash register? This fictional shop separates checkout, staff and guest devices on one switch. A single router carries all three networks over one cable and filters traffic as it enters each gateway.
 
 ```mermaid
