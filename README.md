@@ -1,9 +1,14 @@
-# BrewHouse Coffee Co. | Store 01
-**Cisco Packet Tracer · Branch networking lab · Design ready, simulation pending**
+# BrewHouse Coffee Co. — Enterprise Network Infrastructure
 
-**[Start here · 11 hands-on lessons](ROADMAP.md)** — Make your first GitHub change, build the café in Packet Tracer, and document a guest Wi-Fi outage. Begin with lesson 1 before opening the answer keys.
+**Cisco Packet Tracer | Branch networking | VLAN segmentation | Network security**
 
-Can a customer browse the menu without reaching the cash register? This fictional shop separates checkout, staff and guest devices on one switch. A single router carries all three networks over one cable and filters traffic as it enters each gateway.
+**Status:** Store 01 design and reference configurations available; simulation validation pending.
+
+## Project overview
+
+I am developing a network infrastructure model for BrewHouse Coffee Co., a fictional coffee retailer. My objective is to design a secure, maintainable branch network that separates point-of-sale, employee and guest traffic, while providing controlled access to shared services. Store 01 is the initial implementation scope; a corporate office and additional locations are planned after branch validation.
+
+## Architecture
 
 ```mermaid
 flowchart TD
@@ -15,16 +20,46 @@ flowchart TD
   A -.- G["Customer phone"]
 ```
 
+## IP addressing and segmentation
+
 | VLAN | Network | Gateway | Assignment | Purpose |
 |---|---|---|---|---|
 | 10 | 10.10.10.0/28 | .1 | .2 static | Register |
 | 20 | 10.10.20.0/27 | .1 | .10–.30 DHCP | Staff |
 | 30 | 10.10.30.0/26 | .1 | .10–.62 DHCP | Guests |
 
-The /26 leaves 53 guest leases after reserving .1 through .9. The register keeps a predictable address for diagnostics. The menu sits on a separate simulated external link. No Internet, payment processing or real customer data is involved.
+I allocated a /26 guest subnet to accommodate 53 DHCP leases after reserving addresses .1 through .9. The register uses a static address for predictable diagnostics. The menu server represents an external service on a separate simulated network; no real payment processing, Internet connectivity or customer data is involved.
 
-**Design trade-off** — One trunk saves ports but its failure affects all three gateways. VLANs divide broadcasts. Inbound IPv4 access lists restrict routed traffic. They do not isolate guests from each other or filter connections originating on the server link. This exercise assumes a trusted server and console-only administration.
+## Engineering decisions
 
-[Build the café](BUILD.md) · [Run acceptance tests and troubleshoot](evidence/RESULTS.md) · [Router](configs/R1.txt) · [Switch](configs/SW1.txt)
+- **Router-on-a-stick:** A single 802.1Q trunk provides three VLAN gateways while conserving physical ports. Its failure would affect all three gateways.
+- **Layer 2 segmentation:** Separate VLANs constrain broadcast domains.
+- **Layer 3 access control:** Inbound IPv4 ACLs restrict routed traffic to authorized services. These rules do not provide same-VLAN client isolation or filter traffic originating on the server link.
+- **Address management:** DHCP supports staff and guest endpoints; the register retains a predictable static address.
 
-Run `python check.py` with Python 3 to check the reference files offline. The script checks selected configuration lines, not live forwarding. Save a sanitized .pkt and real results before calling the lab verified. A small corporate office is the next expansion after the store passes.
+The current design assumes a trusted menu server and console-only administration.
+
+## Implementation and verification
+
+| Resource | Purpose |
+|---|---|
+| [Build procedure](BUILD.md) | Device inventory, cabling and endpoint configuration |
+| [Router configuration](configs/R1.txt) | Subinterfaces, DHCP and access policies |
+| [Switch configuration](configs/SW1.txt) | VLANs, access ports and trunk |
+| [Acceptance tests](evidence/RESULTS.md) | Expected behavior, observed results and incident drill |
+| [Configuration checker](check.py) | Offline checks of selected reference configuration lines |
+| [Development roadmap](ROADMAP.md) | Detailed learning and implementation milestones |
+
+I use positive connectivity controls alongside denied-traffic tests to distinguish policy enforcement from connectivity failures. The acceptance record currently contains expected outcomes, not measured results. I will publish sanitized Packet Tracer evidence and update the validation status after executing the tests.
+
+Run `python check.py` with Python 3 for offline reference checks. This does not establish live forwarding or policy enforcement.
+
+## Next milestones
+
+1. Build and validate Store 01 in Packet Tracer.
+2. Document a guest connectivity incident with before-and-after evidence.
+3. Expand to redundant switching and a corporate office.
+
+## Author
+
+Javier Guevara — Enterprise IT support and network infrastructure portfolio.
