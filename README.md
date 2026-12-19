@@ -43,16 +43,16 @@ The current design assumes a trusted menu server and console-only administration
 
 | Resource | Purpose |
 |---|---|
-| [Build procedure](BUILD.md) | Device inventory, cabling and endpoint configuration |
+| [Implementation specification](BUILD.md) | Device inventory, cabling and endpoint configuration |
 | [Router configuration](configs/R1.txt) | Subinterfaces, DHCP and access policies |
 | [Switch configuration](configs/SW1.txt) | VLANs, access ports and trunk |
-| [Acceptance tests](evidence/RESULTS.md) | Expected behavior, observed results and incident drill |
+| [Acceptance tests](evidence/RESULTS.md) | Acceptance criteria and proposed fault analysis |
 | [Configuration checker](check.py) | Offline checks of selected reference configuration lines |
-| [Development roadmap](ROADMAP.md) | Detailed learning and implementation milestones |
+| [Development roadmap](ROADMAP.md) | Engineering delivery milestones |
 
-I use positive connectivity controls alongside denied-traffic tests to distinguish policy enforcement from connectivity failures. The acceptance record currently contains expected outcomes, not measured results. I will publish sanitized Packet Tracer evidence and update the validation status after executing the tests.
+My validation methodology combines positive connectivity controls with denied-traffic tests to distinguish policy enforcement from connectivity failures. The acceptance record currently contains expected outcomes, not measured results. I will publish sanitized Packet Tracer evidence and update the validation status after executing the tests.
 
-Run `python check.py` with Python 3 for offline reference checks. This does not establish live forwarding or policy enforcement.
+The Python 3 configuration checker performs static validation of selected reference configuration statements. Runtime forwarding and policy enforcement require separate simulation evidence.
 
 ## Next milestones
 
