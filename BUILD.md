@@ -39,11 +39,11 @@ The switch reference configuration defines VLAN membership, trunking and unused-
 | Guest | DHCP | Assigned by DHCP | Assigned by DHCP |
 | Menu server | 192.0.2.10 | 255.255.255.0 | 192.0.2.1 |
 
-The guest AP is configured as a bridge with SSID BrewHouse-Guest and WPA2-PSK/AES using a disposable lab-only passphrase. The menu server provides a simulated HTTP service.
+The guest AP design specifies bridge mode with SSID BrewHouse-Guest and WPA2-PSK/AES using a disposable lab-only passphrase. The menu server provides a simulated HTTP service.
 
 ## Deployment and rollback
 
-The intended deployment sequence is physical connectivity, VLAN configuration, gateway configuration, endpoint services, then access policies. Configuration checkpoints are retained before policy changes. The validated configuration will be saved to startup-config and a sanitized Packet Tracer project.
+The intended deployment sequence is physical connectivity, VLAN configuration, gateway configuration, endpoint services, then access policies. The rollback strategy specifies configuration checkpoints before policy changes. The validated configuration will be saved to startup-config and a sanitized Packet Tracer project.
 
 ## Verification
 
