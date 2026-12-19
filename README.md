@@ -60,6 +60,10 @@ The Python 3 configuration checker performs static validation of selected refere
 2. Document a guest connectivity incident with before-and-after evidence.
 3. Expand to redundant switching and a corporate office.
 
+## Engineering documentation
+
+[Technical documentation standard](DOCUMENTATION-STANDARD.md) — investigation methodology, command provenance, engineering decisions and verification evidence.
+
 ## Author
 
 Javier Guevara — Enterprise IT support and network infrastructure portfolio.
