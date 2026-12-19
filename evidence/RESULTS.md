@@ -26,9 +26,9 @@ I use positive connectivity controls and ACL counter comparisons to distinguish 
 
 **Fault model:** VLAN 30 omitted from the SW1 uplink allowed VLAN list.
 
-**Diagnostic approach:** Compare staff service availability, guest gateway reachability, DHCP behavior, VLAN membership and trunk forwarding state.
+**Diagnostic methodology:** Correlation of staff service availability, guest gateway reachability, DHCP behavior, VLAN membership and trunk forwarding state.
 
-**Recovery plan:** Restore VLAN 30 to the allowed list, renew guest addressing and repeat acceptance tests 03–06.
+**Proposed remediation:** Restoration of VLAN 30 on the trunk, renewal of guest addressing and regression testing against criteria 03–06.
 
 **Evidence status:** Pending execution. This is a proposed fault-injection exercise, not an observed incident.
 
