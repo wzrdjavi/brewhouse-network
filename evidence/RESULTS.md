@@ -1,7 +1,8 @@
-# Store acceptance record
-Date / simulator version / commit / tester — pending
+# Store 01 — Acceptance and Validation Record
 
-Wait for links to turn green. Repeat initial pings after ARP resolution. Use a Simple PDU if the phone lacks a command prompt. Record actual observations and link screenshots here.
+**Execution status:** Pending. No measured test outcomes are available.
+
+## Acceptance criteria
 
 | ID | Action | Expected | Observed |
 |---|---|---|---|
@@ -15,12 +16,22 @@ Wait for links to turn green. Repeat initial pings after ARP resolution. Use a S
 | 08 | Guest pings 192.0.2.10 | Denied despite HTTP success | Pending |
 | 09 | Register browses http://192.0.2.10 | Denied | Pending |
 
-A timeout alone proves little. Ping the register from R1 first. Compare R1 `show access-lists` before and after a single denied probe. If counters are missing, inspect the drop at R1 in Simulation mode. Save both the positive control and the denial.
+## Validation methodology
 
-## Incident drill • Customers connect but cannot load the menu
+I use positive connectivity controls and ACL counter comparisons to distinguish policy enforcement from unrelated forwarding failures. Where counters are unavailable, Packet Tracer Simulation mode provides an alternative means of inspecting packet drops. Initial ARP resolution is accounted for during connectivity testing.
 
-Work in a copy after baseline tests pass. On SW1 in configuration mode select `interface Gi0/1` then `switchport trunk allowed vlan 10,20`. Leave startup-config unchanged. Test staff HTTP and guest gateway reachability. A phone may retain its old lease. Reconnect a fresh client to test DHCP.
+## Planned incident recovery exercise
 
-Compare `show vlan brief` with `show interfaces trunk`. Explain why a correct access VLAN does not guarantee delivery to R1. Restore `switchport trunk allowed vlan 10,20,30` on Gi0/1. Wait for forwarding, renew DHCP and rerun 03–06. If needed, reopen the saved baseline.
+**Scenario:** Guest clients associate with the access point but cannot reach the menu service.
 
-**Incident report** — Record impact, first hypothesis, decisive command output, root cause, change, retest and one prevention measure. Include before/after evidence.
+**Fault model:** VLAN 30 omitted from the SW1 uplink allowed VLAN list.
+
+**Diagnostic approach:** Compare staff service availability, guest gateway reachability, DHCP behavior, VLAN membership and trunk forwarding state.
+
+**Recovery plan:** Restore VLAN 30 to the allowed list, renew guest addressing and repeat acceptance tests 03–06.
+
+**Evidence status:** Pending execution. This is a proposed fault-injection exercise, not an observed incident.
+
+## Evidence retention
+
+The final record will include the simulator version, configuration revision, actual outcomes, relevant CLI output and sanitized screenshots. Failed tests and subsequent retests will be retained for traceability.
