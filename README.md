@@ -2,7 +2,7 @@
 
 **Cisco Packet Tracer | Branch networking | VLAN segmentation | Network security**
 
-**Status:** Store 01 design and reference configurations available; simulation validation pending.
+**Status:** Store 01 physical interface checks completed on December 21, 2026; logical configuration and end-to-end acceptance testing pending.
 
 ## Project overview
 
@@ -46,6 +46,7 @@ The current design assumes a trusted menu server and console-only administration
 | [Implementation specification](BUILD.md) | Device inventory, cabling and endpoint configuration |
 | [Router configuration](configs/R1.txt) | Subinterfaces, DHCP and access policies |
 | [Switch configuration](configs/SW1.txt) | VLANs, access ports and trunk |
+| [Physical implementation record](evidence/2026-12-21-physical-implementation.md) | Observed interface states, commands and troubleshooting evidence |
 | [Acceptance tests](evidence/RESULTS.md) | Acceptance criteria and proposed fault analysis |
 | [Configuration checker](check.py) | Offline checks of selected reference configuration lines |
 | [Development roadmap](ROADMAP.md) | Engineering delivery milestones |
@@ -56,7 +57,7 @@ The Python 3 configuration checker performs static validation of selected refere
 
 ## Next milestones
 
-1. Build and validate Store 01 in Packet Tracer.
+1. Configure VLANs, trunking and Layer 3 services on the established Store 01 physical baseline, then execute acceptance tests.
 2. Document a guest connectivity incident with before-and-after evidence.
 3. Expand to redundant switching and a corporate office.
 
